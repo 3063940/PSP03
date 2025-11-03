@@ -16,6 +16,8 @@ public class Servidor {
             while(true) {
                 Socket socketCliente = servidor.accept();
                 System.out.println("Cliente conectado desde: " + socketCliente.getInetAddress());
+
+                new Thread(new ManejadorCliente(socketCliente)).start();
             }
         } catch (IOException e) {
             System.err.println("error: " + e.getMessage());
