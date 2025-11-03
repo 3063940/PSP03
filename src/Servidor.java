@@ -44,6 +44,18 @@ class ManejadorCliente implements Runnable {
                        return;
                    case "fecha":
                        String fecha = new SimpleDateFormat("dd/MM/yyyy").format(new Date());
+                       salida.writeUTF("Fecha actual: " + fecha);
+                       break;
+                   case "hora":
+                       String hora = new SimpleDateFormat("HH:mm:ss").format(new Date());
+                       salida.writeUTF("Hora actual: " + hora);
+                       break;
+                   case "sistema":
+                       String osName = System.getProperty("os.name");
+                       String osVersion = System.getProperty("os.version");
+                       break;
+                   default:
+                       salida.writeUTF("Comando no reconocido. Usa: fecha, hora, sistema o salir.");
                }
            }
         } catch (IOException e) {
